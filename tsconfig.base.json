@@ -14,7 +14,9 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@nx-workspace/users-lib": ["libs/users-lib/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }
