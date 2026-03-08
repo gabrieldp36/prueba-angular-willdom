@@ -1,1 +1,85 @@
-<p>users-list works!</p>
+<main class="container-custom main-padding-users-list">
+
+  <div class="title-toc-container margin-title">
+    <h1>User List</h1>
+  </div>
+
+  <!-- Alert Http Error -->
+  @if(this.errorHttp()) {
+
+    <lib-alert  type="danger" title="Error">
+      An error has occurred.
+      User information could not be retrieved.
+      Please try again later.
+    </lib-alert>
+  }
+  <!-- Skeleton loading -->
+  @else if(!dataReady() && !this.errorHttp()) {
+
+    <lib-users-list-skeleton/>
+
+  }
+  <!-- Alert empty state -->
+  @else if (dataReady() && users().length === 0){
+
+    <lib-alert  type="info" title="Information">
+      No registered users were found in the system
+    </lib-alert>
+
+  }
+  <!-- Users table -->
+  @else {
+
+    <div class="users-table-container fade-in-slow">
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        matSort
+        matSortActive="name"
+        matSortDirection="asc"
+        class="mat-elevation-z8"
+      >
+        <!-- Column Name -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header > Name </th>
+          <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+        </ng-container>
+
+        <!-- Column User Name -->
+        <ng-container matColumnDef="userName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> User Name </th>
+          <td mat-cell *matCellDef="let row" class="text-center"> {{row.userName}} </td>
+        </ng-container>
+
+        <!-- Column Email -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Email </th>
+          <td mat-cell *matCellDef="let row" class="text-center"> {{row.email}} </td>
+        </ng-container>
+
+        <!-- Column Company Name -->
+        <ng-container matColumnDef="companyName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header> Company Name </th>
+          <td mat-cell *matCellDef="let row" class="text-center"> {{row.companyName}} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- Row que se muestra cuando no se encuentran resultados de búqueda -->
+        <tr class="mat-row" *matNoDataRow>
+          <!-- <td class="mat-cell" colspan="4">No se encontraron resultados para el término "{{input.value}}"</td> -->
+        </tr>
+      </table>
+
+      <!-- Paginator -->
+      <div class="mt-4">
+        <mat-paginator
+          [pageSizeOptions]="[5, 10, 25]"
+          showFirstLastButtons
+          aria-label="Select users pages"
+        ></mat-paginator>
+      </div>
+    </div>
+  }
+</main>

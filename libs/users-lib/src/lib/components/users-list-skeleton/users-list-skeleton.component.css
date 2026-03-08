@@ -1,0 +1,72 @@
+.mat-table-skeleton {
+  width: 100%;
+}
+
+/* TOOLBAR */
+.skeleton-toolbar {
+  margin-bottom: 20px;
+}
+
+.skeleton-search {
+  width: 320px;
+  height: 40px;
+  border-radius: 6px;
+}
+
+/* HEADER */
+.skeleton-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.skeleton-cell {
+  height: 18px;
+  border-radius: 4px;
+}
+
+/* PAGINATOR */
+.skeleton-paginator {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 26px;
+  gap: 20px
+}
+
+@media(min-width: 760px) {
+  .skeleton-paginator {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 26px;
+    gap: 20px
+  }
+}
+
+.skeleton-paginator-info {
+  width: 140px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.skeleton-paginator-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.skeleton-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}

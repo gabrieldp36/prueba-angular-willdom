@@ -1,0 +1,26 @@
+<div class="alert-container">
+  <div class="alert" [ngClass]="'alert-' + type()">
+
+    <div class="alert-icon">
+      @if(type() === 'info'){
+        ℹ
+      }
+      @if(type() === 'danger'){
+        ⚠
+      }
+    </div>
+
+    <div class="alert-body">
+      @if(title()){
+        <div class="alert-title">
+          {{ title() }}
+        </div>
+      }
+
+      <div class="alert-message">
+        <ng-content></ng-content>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,28 @@
+.main-padding-users-list {
+  padding: 3rem 1rem;
+}
+
+.margin-title {
+  margin-bottom: 2.5rem;
+}
+
+.users-table-container {
+  width: 100%;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+@media(min-width: 760px) {
+  .users-table-container {
+   align-items: center;
+  }
+}
+
+@media(min-width: 992px) {
+  .margin-title {
+   margin-bottom: 3rem;
+  }
+}

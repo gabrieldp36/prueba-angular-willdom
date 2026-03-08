@@ -1,0 +1,38 @@
+<div class="mat-table-skeleton">
+
+  <!-- Search -->
+  <div class="skeleton-toolbar">
+    <div class="skeleton-search shimmer"></div>
+  </div>
+
+  <!-- Header -->
+  <div class="skeleton-header">
+    <div class="skeleton-cell shimmer"></div>
+    <div class="skeleton-cell shimmer"></div>
+    <div class="skeleton-cell shimmer"></div>
+    <div class="skeleton-cell shimmer"></div>
+  </div>
+
+  <!-- Rows -->
+   @for ( r of [1,2,3,4,5]; track $index) {
+    <div class="skeleton-row">
+      <div class="skeleton-cell shimmer"></div>
+      <div class="skeleton-cell shimmer"></div>
+      <div class="skeleton-cell shimmer"></div>
+      <div class="skeleton-cell shimmer"></div>
+    </div>
+  }
+
+  <!-- Paginator -->
+  <div class="skeleton-paginator">
+    <div class="skeleton-paginator-info shimmer"></div>
+
+    <div class="skeleton-paginator-controls">
+      <div class="skeleton-btn shimmer"></div>
+      <div class="skeleton-btn shimmer"></div>
+      <div class="skeleton-btn shimmer"></div>
+      <div class="skeleton-btn shimmer"></div>
+    </div>
+  </div>
+</div>
+
