@@ -7,6 +7,7 @@ import { MatPaginator, MatPaginatorIntl, MatPaginatorModule } from '@angular/mat
 import { UserService } from '../../services/user.service';
 import { AlertComponent } from '../alert/alert.component';
 import { UsersListSkeletonComponent } from '../users-list-skeleton/users-list-skeleton.component';
+import { SearchInputComponent } from '../search-input/search-input.component';
 import { User } from '../../interfaces/user.interfaces';
 
 @Component({
@@ -17,7 +18,8 @@ import { User } from '../../interfaces/user.interfaces';
     MatSortModule,
     MatPaginatorModule,
     UsersListSkeletonComponent,
-    AlertComponent
+    AlertComponent,
+    SearchInputComponent,
   ],
   templateUrl: './users-list.component.html',
   styleUrl: './users-list.component.css',
@@ -79,5 +81,12 @@ export class UsersListComponent implements OnInit, OnDestroy {
         this.errorHttp.set(true);
       },
     });
+  };
+
+  public filterMatTable(value: string) {
+    const dataFiltered = this.users().filter(
+      user => user.name.toLowerCase().includes(value.trim().toLowerCase())
+    );
+    this.dataSource.data = dataFiltered;
   };
 }

@@ -1,6 +1,8 @@
 import { Component, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+type alert = 'info'|'danger';
+
 @Component({
   selector: 'lib-alert',
   imports: [CommonModule],
@@ -8,6 +10,6 @@ import { CommonModule } from '@angular/common';
   styleUrl: './alert.component.css',
 })
 export class AlertComponent {
-  public type = input<'info' | 'danger'>('info');
-  public title = input<string | undefined>();
+  public type = input<alert>('info');
+  public title = input<string>();
 }

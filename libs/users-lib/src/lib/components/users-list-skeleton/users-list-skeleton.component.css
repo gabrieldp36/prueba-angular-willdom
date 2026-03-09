@@ -1,8 +1,14 @@
 .mat-table-skeleton {
   width: 100%;
+  padding: 0;
 }
 
-/* TOOLBAR */
+@media(min-width: 760px) {
+  .mat-table-skeleton {
+    padding: 0 2rem;
+  }
+}
+
 .skeleton-toolbar {
   margin-bottom: 20px;
 }
@@ -13,7 +19,6 @@
   border-radius: 6px;
 }
 
-/* HEADER */
 .skeleton-header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -33,7 +38,6 @@
   border-radius: 4px;
 }
 
-/* PAGINATOR */
 .skeleton-paginator {
   display: flex;
   flex-direction: column;

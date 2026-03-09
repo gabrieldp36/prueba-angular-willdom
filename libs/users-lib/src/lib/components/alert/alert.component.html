@@ -2,11 +2,16 @@
   <div class="alert" [ngClass]="'alert-' + type()">
 
     <div class="alert-icon">
-      @if(type() === 'info'){
-        ℹ
-      }
-      @if(type() === 'danger'){
-        ⚠
+      @switch (type()) {
+        @case ('info') {
+          ℹ
+        }
+        @case ('danger') {
+          ⚠
+        }
+        @default {
+          ❕
+        }
       }
     </div>
 

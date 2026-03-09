@@ -1,0 +1,11 @@
+<mat-form-field appearance="outline">
+  <mat-label>Search</mat-label>
+  <input
+    matInput
+    [placeholder]="placeholder()"
+    #txtSearch
+    (keyup.enter)="value.emit(txtSearch.value)"
+    (keyup)="inputValue.set(txtSearch.value)"
+    [value]="inputValue()"
+  >
+</mat-form-field>

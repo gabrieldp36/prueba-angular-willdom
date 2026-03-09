@@ -95,6 +95,7 @@ h1 {
   }
 }
 
+/* FADE IN SLOW */
 .fade-in-slow {
   animation: fadeInSlow 0.8s ease forwards;
 }
