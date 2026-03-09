@@ -8,8 +8,6 @@
 
 ![Image](https://github.com/user-attachments/assets/85bc9896-81ac-4c0c-b262-2fe507d681c1)
 
-
-
 # Prueba técnica Angular.
 
 El presente proyecto ha sido elaborado con tecnologías tales como Angular V19, Angular Material V19, Nx Workspace v20, entre otras.
